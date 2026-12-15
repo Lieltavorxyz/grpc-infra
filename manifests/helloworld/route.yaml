@@ -1,0 +1,16 @@
+# Attached to the Service, so it applies to calls inside the cluster.
+# The mesh turns it into configuration for the gRPC client.
+apiVersion: gateway.networking.k8s.io/v1
+kind: GRPCRoute
+metadata:
+  name: helloworld
+spec:
+  parentRefs:
+    - group: ""
+      kind: Service
+      name: helloworld
+      port: 50051
+  rules:
+    - backendRefs:
+        - name: helloworld
+          port: 50051
