@@ -8,8 +8,8 @@ resources:
   - route.yaml
 images:
   - name: server
-    newName: us-central1-docker.pkg.dev/PROJECT_ID/grpc-mesh/server
+    newName: us-central1-docker.pkg.dev/grpc-mesh-demo-6127/grpc-mesh/server
     newTag: v1.0.0
   - name: client
-    newName: us-central1-docker.pkg.dev/PROJECT_ID/grpc-mesh/client
+    newName: us-central1-docker.pkg.dev/grpc-mesh-demo-6127/grpc-mesh/client
     newTag: v1.0.0

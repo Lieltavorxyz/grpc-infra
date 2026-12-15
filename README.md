@@ -26,7 +26,7 @@ export TF_VAR_project_id=<project>
 terraform -chdir=terraform/1-cluster init
 terraform -chdir=terraform/1-cluster apply
 eval "$(terraform -chdir=terraform/1-cluster output -raw get_credentials)"
-kubectl get crd grpcroutes.gateway.networking.k8s.io   # must exist before step 3
+kubectl get crd httproutes.gateway.networking.k8s.io   # must exist before step 3
 
 # 2. Images, from the grpc-mesh-app repository
 gcloud auth configure-docker us-central1-docker.pkg.dev
@@ -70,6 +70,11 @@ channel, and the small image that the mesh injects into each pod at startup.
 
 ## Known limits
 
+- The first deployment in a new project can take a while to start. Until Google publishes the
+  mesh configuration, the servers stay not ready and log `configuration was not found for mesh`.
+  In our run it took about 9 minutes after Google created the route.
+- The route is an `HTTPRoute`, as in Google's setup guide. A `GRPCRoute` did not work within
+  15 minutes in our run. We did not find out if the route type or the startup delay was the cause.
 - The Google Terraform provider has no setting for the mesh's Gateway API mode, so Terraform
   runs one `gcloud` command for it. See `terraform/1-cluster/mesh.tf`.
 - Terraform state is local. A team would keep it in a Cloud Storage bucket.

@@ -1,7 +1,8 @@
 # Attached to the Service, so it applies to calls inside the cluster.
-# The mesh turns it into configuration for the gRPC client.
+# The mesh turns it into configuration for the gRPC client. gRPC runs over HTTP/2,
+# so an HTTPRoute covers it. This is the route type in Google's setup guide.
 apiVersion: gateway.networking.k8s.io/v1
-kind: GRPCRoute
+kind: HTTPRoute
 metadata:
   name: helloworld
 spec:
